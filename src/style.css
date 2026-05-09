@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-body: #f8f9fa;
+  --color-primary: #2d3335;
+  --color-main: #0c56d0;
+  --color-bg-primary: #4958ac;
+  --color-bg-secondary: #ebeef0;
+  --text-h1: clamp(2rem, 5vw, 4rem);
+  --text-h2: clamp(1.5rem, 4vw, 2rem);
+  --text-h3: clamp(1.25rem, 3vw, 1.5rem);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-body);
+    color: var(--color-primary);
+    font-family: "Inter", sans-serif;
+  }
+}
+
+@layer components {
+  .dashboard {
+    @apply grid min-h-screen grid-cols-1 md:grid-cols-[auto_1fr] grid-rows-[auto_1fr];
+  }
+  .dashboard.active {
+    @apply md:grid-cols-[50px_1fr];
+  }
+  aside {
+    @apply fixed md:relative left-0 top-0 -translate-x-full md:translate-x-0  transition-all;
+  }
+  aside:hover {
+    @apply w-60;
+  }
+
+  aside.active {
+    @apply translate-x-0;
+  }
+}
