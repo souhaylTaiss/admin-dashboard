@@ -2,32 +2,40 @@
 // Imports
 // ================
 import './style.css';
+import { createHeader } from './core/header';
+import { createSidebar } from './core/sidebar';
+import { createShell } from './core/shell';
+import { initRouter } from './router';
+
+
+// Caution, this will import all the icons and bundle them.
+
+
+// Recommended way, to include only the icons you need.
 
 // ================
 // Constant
 // ================
 
 // ================
+// State
+// ================
+
+// ================
 // DOM Elements
 // ================
-const dashboard = document.querySelector("#dashboard");
-const menuBtn = document.querySelector("#menu");
-const sidebar = document.querySelector("aside");
-const header = document.querySelector("header");
-const main = document.querySelector("main");
+
+
 
 // ================
 // Events
 // ================
 
+function init() {
+  createShell();
+  createHeader();
+  createSidebar();
+  initRouter()
+}
 
-menuBtn.addEventListener("click", e => {
-  e.stopPropagation();
-  sidebar.classList.toggle("active");
-  dashboard.classList.toggle("active");
-});
-
-document.addEventListener("click", e => {
-  if (e.target.closest("aside")) return;
-  sidebar.classList.remove("active");
-});
+init();
